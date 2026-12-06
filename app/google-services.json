@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "557367339137",
+    "firebase_url": "https://appbodega-98d04-default-rtdb.firebaseio.com",
+    "project_id": "appbodega-98d04",
+    "storage_bucket": "appbodega-98d04.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:557367339137:android:5627cfd81b323abdd74580",
+        "android_client_info": {
+          "package_name": "com.example.sqlite"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA-qLztkuy64pyHD_OJ0NNV-q1Yh7_gHnQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

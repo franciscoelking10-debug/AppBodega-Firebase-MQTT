@@ -105,6 +105,12 @@ public class MainActivity extends AppCompatActivity {
             cardMapa.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, MapaActivity.class)));
         }
 
+        // Firebase: formulario de envío y lista de datos en la nube
+        findViewById(R.id.cardFirebase).setOnClickListener(v -> startActivity(new Intent(MainActivity.this, FirebaseActivity.class)));
+
+        // MQTT: enviar y recibir mensajes con un bróker
+        findViewById(R.id.cardMqtt).setOnClickListener(v -> startActivity(new Intent(MainActivity.this, MqttActivity.class)));
+
         // Rol CONSULTA (3): Oculta solo operaciones de modificación (Entradas a Bodega y Gestión de Usuarios)
         int rolActual = session.getRoleId();
         if (rolActual != 1 && rolActual != 2) {

@@ -1,5 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
+    // Procesa app/google-services.json y genera los recursos de Firebase
+    alias(libs.plugins.google.services)
 }
 
 android {
@@ -40,6 +42,13 @@ dependencies {
     implementation(libs.zxing.core)
     implementation(libs.play.services.maps)
     implementation(libs.play.services.location)
+
+    // Firebase (BoM gestiona las versiones) + Realtime Database como base de datos externa
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.database)
+
+    // Protocolo MQTT: cliente Eclipse Paho
+    implementation(libs.paho.mqtt)
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)

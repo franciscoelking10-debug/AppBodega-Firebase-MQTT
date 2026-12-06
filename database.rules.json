@@ -1,0 +1,12 @@
+{
+  "rules": {
+    "movimientos_nube": {
+      ".read": true,
+      ".write": true,
+      ".indexOn": ["timestamp"],
+      "$id": {
+        ".validate": "newData.hasChildren(['producto', 'tipo', 'cantidad', 'responsable', 'timestamp']) && newData.child('cantidad').isNumber() && newData.child('cantidad').val() > 0 && (newData.child('tipo').val() === 'ENTRADA' || newData.child('tipo').val() === 'SALIDA')"
+      }
+    }
+  }
+}

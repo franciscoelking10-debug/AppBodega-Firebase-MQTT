@@ -108,6 +108,18 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Formulario Firebase (base de datos externa) -->
+        <activity
+            android:name=".FirebaseActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Mensajería MQTT (Eclipse Paho) -->
+        <activity
+            android:name=".MqttActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
         <!-- FileProvider para Exportar Informes (CSV/TXT) -->
         <provider
             android:name="androidx.core.content.FileProvider"

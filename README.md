@@ -1,108 +1,29 @@
-# Proyecto Android: Gestión de Registros con SQLite
+# Sistema de Gestión de Bodega – Android (Java)
 
-Este proyecto es una aplicación nativa de Android desarrollada en **Java** que demuestra cómo realizar operaciones **CRUD** (Crear, Leer, Actualizar, Eliminar / *Create, Read, Update, Delete*) utilizando una base de datos local **SQLite** mediante la clase nativa `SQLiteOpenHelper`.
+Aplicación Android nativa en **Java** para la gestión de inventario de una bodega (Ovalle, Chile), desarrollada durante el semestre en Programación Android.
 
----
+## Módulos
 
-## 🚀 Características Principales
+| Módulo | Tecnología |
+|---|---|
+| Login con roles (Administrador, Bodeguero, Consulta) | SQLite + `SharedPreferences` |
+| Productos, categorías, proveedores, entradas/salidas, informe de stock, auditoría | SQLite (`DBHelper`) |
+| Escaneo de código de barras | ZXing |
+| Mapa y ubicación | Google Maps + Location |
+| **☁️ Movimientos en la Nube** (Unidad III) | **Firebase Realtime Database** |
+| **📡 Mensajería MQTT** (Unidad III) | **Eclipse Paho MQTT** |
 
-- **Crear Registros (Create):** Permite registrar personas indicando su *Nombre*, *Apellido* y *Edad*.
-- **Consultar Registros (Read):** Muestra un listado dinámico (`ListView`) con todos los registros almacenados en la base de datos local.
-- **Actualizar Registros (Update):** Permite modificar los datos de cualquier registro seleccionado.
-- **Eliminar Registros (Delete):** Permite borrar registros de la base de datos a través de su ID único.
-- **Consultas Seguras:** Implementación de sentencias SQL parametrizadas (`execSQL` con argumentos y `SQLiteStatement`) para prevenir vulnerabilidades de inyección SQL.
+## Evaluación Unidad III: Firebase + MQTT
 
----
+- **Firebase:** formulario que envía movimientos de bodega a Firebase (botón *Enviar a Firebase*) y lista que muestra los datos almacenados (botón *Cargar datos*). Archivos: `FirebaseActivity`, `FirebaseHelper`, `MovimientoNube`, `activity_firebase.xml`, `app/google-services.json`, `database.rules.json`.
+- **MQTT:** conexión a un bróker (por defecto `tcp://broker.hivemq.com:1883`, tópico `appbodega/ovalle/bodega`), envío de mensajes, alerta de stock bajo y lista de mensajes recibidos. Archivos: `MqttActivity`, `MqttManager`, `activity_mqtt.xml`.
 
-## 📁 Estructura del Código Fuente
+Documentación de hitos, pruebas y pasos para conectar un proyecto Firebase real: **[docs/DOCUMENTACION_HITOS.md](docs/DOCUMENTACION_HITOS.md)**.
 
-La lógica principal se encuentra ubicada en el paquete `com.example.sqlite`:
+## Ejecutar
 
-```text
-app/src/main/java/com/example/sqlite/
-├── DBHelper.java     # Gestor de la Base de Datos SQLite (Creación y estructura)
-├── Persona.java      # Modelo / Entidad de datos
-├── MainActivity.java # Pantalla de registro de datos (Create)
-├── Leer.java         # Pantalla de visualización de registros en lista (Read)
-└── Editar.java       # Pantalla de modificación y eliminación de registros (Update & Delete)
-```
+1. Abrir la carpeta en Android Studio y sincronizar Gradle.
+2. Firebase ya está configurado: proyecto `appbodega-98d04`, base `https://appbodega-98d04-default-rtdb.firebaseio.com` (ver documentación).
+3. Run ▶ — usuario `admin` / contraseña `1234` (también `bodeguero` / `1234`).
 
----
-
-## 🗄️ Esquema de la Base de Datos (`BD_EJEMPLO.db`)
-
-La base de datos se gestiona a través de la clase `DBHelper`.
-
-### Tabla: `persona`
-
-| Columna   | Tipo de Dato | Restricciones                      | Descripción                          |
-| --------- | ------------ | ---------------------------------- | ------------------------------------ |
-| `id`      | `INTEGER`    | `PRIMARY KEY AUTOINCREMENT`        | Identificador único de la persona.   |
-| `nombre`  | `TEXT`       | `NOT NULL`                         | Nombre de la persona.                |
-| `apellido`| `TEXT`       | `NOT NULL`                         | Apellido de la persona.              |
-| `edad`    | `INTEGER`    | `NOT NULL`                         | Edad de la persona.                  |
-
----
-
-## 🧩 Descripción Detallada de las Clases
-
-### 1. `DBHelper.java`
-Hereda de `SQLiteOpenHelper`. Se encarga de:
-- Definir el nombre del archivo de base de datos (`BD_EJEMPLO.db`) y su versión (`1`).
-- En `onCreate()`: Ejecuta el script SQL `CREATE TABLE persona (...)` la primera vez que se inicia la app.
-- En `onUpgrade()`: Maneja la reconstrucción de la tabla si cambia la versión de la base de datos.
-
-### 2. `Persona.java`
-Clase modelo que sirve como molde para transportar los datos de una persona entre pantallas y capas de la aplicación (`id`, `nombre`, `apellido`, `edad`).
-
-### 3. `MainActivity.java` *(Pantalla de Registro)*
-- Presenta un formulario con campos de texto (`EditText`) para *Nombre*, *Apellido* y *Edad*.
-- Validaciones: Verifica que los campos no estén vacíos antes de realizar el guardado.
-- Operación SQL: Obtiene una instancia en modo escritura (`getWritableDatabase()`) e inserta el nuevo registro mediante:
-  ```sql
-  INSERT INTO persona (nombre, apellido, edad) VALUES (?, ?, ?)
-  ```
-- Posee un botón **"Ver"** que navega hacia la actividad `Leer`.
-
-### 4. `Leer.java` *(Pantalla de Listado)*
-- Obtiene una base de datos en modo lectura (`getReadableDatabase()`).
-- Ejecuta la consulta `SELECT * FROM persona`.
-- Recorre los resultados mediante un `Cursor` y llena un `ListView` usando `ArrayAdapter`.
-- **Interacción:** Al presionar un elemento del `ListView`, envía los datos de la persona seleccionada mediante `Intent` extras a la actividad `Editar`.
-- Se recarga automáticamente al volver a la pantalla gracias al ciclo de vida `onResume()`.
-
-### 5. `Editar.java` *(Pantalla de Edición y Borrado)*
-- Recibe los datos enviados desde `Leer` y los despliega en los campos correspondientes.
-- **Actualizar (Botón Editar):** Utiliza `SQLiteStatement` con la consulta:
-  ```sql
-  UPDATE persona SET nombre = ?, apellido = ?, edad = ? WHERE id = ?
-  ```
-- **Eliminar (Botón Eliminar):** Ejecuta la sentencia:
-  ```sql
-  DELETE FROM persona WHERE id = ?
-  ```
-- **Volver (Botón Volver):** Regresa a la lista de registros en `Leer`.
-
----
-
-## 🗺️ Flujo de Navegación del Usuario
-
-```mermaid
-graph TD
-    A[MainActivity: Registrar Persona] -->|Guardar| A
-    A -->|Botón Ver| B[Leer: Ver Lista de Personas]
-    B -->|Click en un Registro| C[Editar: Modificar / Eliminar]
-    B -->|Botón Nuevo Registro| A
-    C -->|Botón Editar| C
-    C -->|Botón Eliminar| B
-    C -->|Botón Volver| B
-```
-
----
-
-## ⚙️ Requisitos y Compilación
-
-- **Android Studio:** Giraffe / Hedgehog / Jellyfish / Ladybug o superior.
-- **Lenguaje:** Java 8+
-- **Min SDK:** 24 (Android 7.0) o superior.
-- **Librerías principales:** `androidx.appcompat`, `SQLiteOpenHelper` nativo de Android.
+Requisitos: Android Studio reciente (AGP 9.3), minSdk 30, compileSdk 37, conexión a Internet.
