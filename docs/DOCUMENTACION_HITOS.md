@@ -105,7 +105,10 @@ Bróker `tcp://broker.hivemq.com:1883`, tópico `appbodega/ovalle/bodega`. Estad
 ![MQTT desconectado](capturas/08_mqtt_desconectado.png) ![MQTT conectado](capturas/09_mqtt_conectado.png)
 
 ### Hito 8 – Envío y recepción de mensajes MQTT
-1. Desde la app se publicó *"Camion de despacho llega a las 15:00"* y la **alerta de stock bajo** (generada desde SQLite: *"ALERTA STOCK BAJO: Laptop Lenovo 15" (5/10)"*).
+1. Desde la app se publicó *"Camion de despacho llega a las 15:00"* y la **alerta de stock bajo** (generada desde SQLite: *"ALERTA STOCK BAJO: Laptop Lenovo 15" (5/10)"*). Como la app está suscrita al mismo tópico, ambos mensajes vuelven desde el bróker y aparecen en "Mensajes recibidos (2)":
+
+   ![Mensajes enviados y recibidos por la app](capturas/10_mqtt_enviado_y_recibido.png)
+
 2. Un cliente MQTT en el PC, suscrito al mismo tópico, **recibió ambos mensajes**:
    ```
    PC RECIBIO [appbodega/ovalle/bodega]: [admin] Camion de despacho llega a las 15:00

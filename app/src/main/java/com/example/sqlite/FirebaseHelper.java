@@ -26,7 +26,8 @@ public final class FirebaseHelper {
 
     public static synchronized FirebaseDatabase getDatabase() {
         if (instancia == null) {
-            instancia = FirebaseDatabase.getInstance();            if (usaEmulador()) {
+            instancia = FirebaseDatabase.getInstance();
+            if (usaEmulador()) {
                 // Debe llamarse antes de cualquier lectura/escritura
                 instancia.useEmulator(EMULADOR_HOST, EMULADOR_PUERTO);
             }
